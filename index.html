@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>特别的生日礼物</title>
+    <!-- 添加SEO元标签 -->
+    <meta name="title" content="牢夏，生日快乐">
+    <meta name="description" content="夏将军生日快乐">
+    <meta name="keywords" content="生日快乐, 牢夏, 夏将军, 生日礼物">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="牢夏，生日快乐">
+    <meta property="og:description" content="夏将军生日快乐">
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="牢夏，生日快乐">
+    <meta property="twitter:description" content="夏将军生日快乐">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            margin: 0;
+        }
+        
+        #background-canvas {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            max-width: 90%;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        
+        h1 {
+            font-size: 3rem;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+        
+        .message {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .personal-message {
+            font-size: 1.2rem;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* 蛋糕图片容器 */
+        
+        .cake-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .cake-image {
+            width: 100%;
+            height: auto;
+            max-height: 250px;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+            animation: cakePulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes cakePulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.03);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        /* 蜡烛和火焰 */
+        
+        .candle-container {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+        
+        .candle {
+            width: 8px;
+            height: 40px;
+            background: linear-gradient(to right, #4a90e2, #3d8cff, #4a90e2);
+            border-radius: 4px;
+            margin: 0 auto;
+        }
+        
+        .flame {
+            width: 15px;
+            height: 25px;
+            background: #ff993d;
+            border-radius: 50% 50% 20% 20%;
+            margin: 0 auto;
+            animation: flicker 0.8s infinite alternate;
+            box-shadow: 0 0 15px #ff993d, 0 0 30px #ff993d;
+        }
+        /* 烟花样式 */
+        
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        /* 动画 */
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            }
+            50% {
+                transform: scale(1.05);
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            }
+            100% {
+                transform: scale(1);
+                text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            }
+        }
+        
+        @keyframes flicker {
+            0% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #ff6b98, #ff9e7d);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            margin: 1rem 0;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #ff5286, #ff8a65);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .balloons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 60px;
+            border-radius: 50%;
+            bottom: -100px;
+            animation: floatUp 15s linear infinite;
+        }
+        
+        .balloon:before {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.5);
+            top: 55px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        @keyframes floatUp {
+            to {
+                transform: translateY(-1000px) rotate(10deg);
+            }
+        }
+        
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff6b98;
+            animation: fall linear forwards;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(1000px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .cursor-effect {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 100;
+            transform: translate(-50%, -50%);
+        }
+        
+        .special-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            text-align: center;
+        }
+        /* 小猫样式 */
+        
+        .cat-container {
+            position: fixed;
+            top: 50%;
+            left: -100px;
+            transform: translateY(-50%);
+            z-index: 100;
+            transition: left 3s ease-in-out;
+        }
+        
+        .cat-container.show {
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .cat {
+            position: relative;
+            width: 100px;
+            height: 80px;
+        }
+        
+        .cat-body {
+            position: absolute;
+            width: 80px;
+            height: 50px;
+            background: #f5f5f5;
+            border-radius: 40px;
+            top: 15px;
+            left: 10px;
+        }
+        
+        .cat-head {
+            position: absolute;
+            width: 50px;
+            height: 45px;
+            background: #f5f5f5;
+            border-radius: 50%;
+            top: 0;
+            left: 25px;
+        }
+        
+        .cat-ear {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 20px solid #f5f5f5;
+            top: -5px;
+        }
+        
+        .cat-ear.left {
+            left: 30px;
+            transform: rotate(-30deg);
+        }
+        
+        .cat-ear.right {
+            right: 30px;
+            transform: rotate(30deg);
+        }
+        
+        .cat-eye {
+            position: absolute;
+            width: 8px;
+            height: 12px;
+            background: #333;
+            border-radius: 50%;
+            top: 15px;
+        }
+        
+        .cat-eye.left {
+            left: 35px;
+        }
+        
+        .cat-eye.right {
+            right: 35px;
+        }
+        
+        .cat-mouth {
+            position: absolute;
+            width: 20px;
+            height: 10px;
+            border-bottom: 2px solid #333;
+            border-radius: 0 0 10px 10px;
+            top: 25px;
+            left: 40px;
+        }
+        
+        .cat-leg {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            bottom: 0;
+        }
+        
+        .cat-leg.front-left {
+            left: 25px;
+        }
+        
+        .cat-leg.front-right {
+            right: 25px;
+        }
+        
+        .cat-leg.back-left {
+            left: 40px;
+        }
+        
+        .cat-leg.back-right {
+            right: 40px;
+        }
+        
+        .cat-tail {
+            position: absolute;
+            width: 5px;
+            height: 30px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            bottom: 10px;
+            right: -5px;
+            transform: rotate(30deg);
+        }
+        
+        .cat-message {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            white-space: nowrap;
+            display: none;
+        }
+        
+        .cat-message.show {
+            display: block;
+        }
+        
+        .cat-message:after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -5px;
+            border-width: 5px;
+            border-style: solid;
+            border-color: white transparent transparent transparent;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .message {
+                font-size: 1.2rem;
+            }
+            .personal-message {
+                font-size: 1rem;
+            }
+            .cake-container {
+                width: 180px;
+                height: 180px;
+            }
+            .cake-image {
+                max-height: 180px;
+            }
+            .candle {
+                height: 25px;
+            }
+            .flame {
+                height: 18px;
+                width: 10px;
+            }
+            .special-message {
+                font-size: 2rem;
+            }
+            .cat {
+                transform: scale(0.8);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="background-canvas"></canvas>
+    <div class="balloons" id="balloons"></div>
+    <div class="hearts" id="hearts"></div>
+
+    <div class="container">
+        <h1>老夏生日快乐！！！</h1>
+        <p class="message">愿你的每一天都像今天一样特别</p>
+
+        <div class="personal-message">
+            <p>在这个特别的日子里，我想对你说：</p>
+            <p>感谢你一直以来的陪伴和友谊</p>
+            <p>愿你的新一岁充满欢笑和惊喜</p>
+        </div>
+
+        <!-- 蛋糕图片版本 -->
+        <div class="cake-container">
+            <svg class="cake-image" viewBox="0 0 200 200">
+                <!-- 蛋糕盘 -->
+                <ellipse cx="100" cy="180" rx="90" ry="20" fill=" silver" stroke="#ccc" stroke-width="2"/>
+                
+                <!-- 蛋糕底层 -->
+                <ellipse cx="100" cy="150" rx="80" ry="25" fill="url(#bottomGradient)"/>
+                <ellipse cx="100" cy="135" rx="80" ry="5" fill="#fff"/>
+                
+                <!-- 蛋糕中层 -->
+                <ellipse cx="100" cy="110" rx="65" ry="20" fill="url(#middleGradient)"/>
+                <ellipse cx="100" cy="95" rx="65" ry="5" fill="#fff"/>
+                
+                <!-- 蛋糕顶层 -->
+                <ellipse cx="100" cy="70" rx="50" ry="15" fill="url(#topGradient)"/>
+                
+                <!-- 装饰 -->
+                <circle cx="70" cy="65" r="4" fill="#FFD700" />
+                <circle cx="100" cy="60" r="4" fill="#FFD700" />
+                <circle cx="130" cy="65" r="4" fill="#FFD700" />
+                <circle cx="85" cy="80" r="4" fill="#FFD700" />
+                <circle cx="115" cy="80" r="4" fill="#FFD700" />
+                
+                <!-- 渐变定义 -->
+                <defs>
+                    <linearGradient id="bottomGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#FF9A9E;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#FAD0C4;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="middleGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#A18CD1;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#FBC2EB;stop-opacity:1" />
+                    </linearGradient>
+                    <linearGradient id="topGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#8FD3F4;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#D3F4F4;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+            </svg>
+
+            <!-- 蜡烛和火焰 -->
+            <div class="candle-container">
+                <div class="flame"></div>
+                <div class="candle"></div>
+            </div>
+        </div>
+
+        <button class="btn" id="fireworksBtn">点我放烟花 ✨</button>
+        <button class="btn" id="blowCandleBtn">吹蜡烛 🎂</button>
+
+        <div class="personal-message">
+            <p>点击按钮，享受这个特别的时刻吧！</p>
+        </div>
+    </div>
+
+    <!-- 小猫元素 -->
+    <div class="cat-container" id="catContainer">
+        <div class="cat">
+            <div class="cat-ear left"></div>
+            <div class="cat-ear right"></div>
+            <div class="cat-head">
+                <div class="cat-eye left"></div>
+                <div class="cat-eye right"></div>
+                <div class="cat-mouth"></div>
+            </div>
+            <div class="cat-body">
+                <div class="cat-leg front-left"></div>
+                <div class="cat-leg front-right"></div>
+                <div class="cat-leg back-left"></div>
+                <div class="cat-leg back-right"></div>
+                <div class="cat-tail"></div>
+            </div>
+        </div>
+        <div class="cat-message" id="catMessage">点我有惊喜哦</div>
+    </div>
+
+    <script>
+        // 背景画布设置
+        const canvas = document.getElementById('background-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // 星星粒子系统
+        let particles = [];
+        const particleCount = 150;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 0.5;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 - 0.5;
+                this.color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+                this.alpha = Math.random() * 0.5 + 0.1;
+                this.alphaDirection = Math.random() > 0.5 ? 1 : -1;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
+                if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
+
+                // 调整透明度实现闪烁效果
+                if (this.alphaDirection === 1) {
+                    this.alpha += 0.01;
+                    if (this.alpha >= 0.7) this.alphaDirection = -1;
+                } else {
+                    this.alpha -= 0.01;
+                    if (this.alpha <= 0.1) this.alphaDirection = 1;
+                }
+            }
+
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        // 烟花系统
+        let fireworks = [];
+        let isFireworksActive = false;
+
+        class Firework {
+            constructor(x, y) {
+                this.x = x || Math.random() * canvas.width;
+                this.y = y || canvas.height;
+                this.targetX = x || Math.random() * canvas.width;
+                this.targetY = y || Math.random() * (canvas.height / 2);
+                this.distanceToTarget = Math.sqrt(
+                    Math.pow(this.targetX - this.x, 2) + Math.pow(this.targetY - this.y, 2)
+                );
+                this.speed = 2;
+                this.angle = Math.atan2(
+                    this.targetY - this.y,
+                    this.targetX - this.x
+                );
+                this.velocityX = Math.cos(this.angle) * this.speed;
+                this.velocityY = Math.sin(this.angle) * this.speed;
+                this.brightness = Math.random() * 50 + 50;
+                this.alpha = 1;
+                this.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                this.hasExploded = false;
+                this.particles = [];
+            }
+
+            update() {
+                if (!this.hasExploded) {
+                    this.x += this.velocityX;
+                    this.y += this.velocityY;
+                    this.alpha -= 0.005;
+
+                    // 检查是否到达目标点
+                    const distanceTraveled = Math.sqrt(
+                        Math.pow(this.targetX - this.x, 2) + Math.pow(this.targetY - this.y, 2)
+                    );
+
+                    if (distanceTraveled <= 2 || this.alpha <= 0) {
+                        this.hasExploded = true;
+                        this.explode();
+                    }
+                } else {
+                    // 更新粒子
+                    for (let i = 0; i < this.particles.length; i++) {
+                        this.particles[i].update();
+                    }
+
+                    // 移除已完成的粒子
+                    this.particles = this.particles.filter(particle => particle.alpha > 0);
+                }
+            }
+
+            explode() {
+                // 创建爆炸粒子
+                const particleCount = 100;
+                for (let i = 0; i < particleCount; i++) {
+                    this.particles.push(new FireworkParticle(this.x, this.y, this.color));
+                }
+            }
+
+            draw() {
+                if (!this.hasExploded) {
+                    ctx.globalAlpha = this.alpha;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+                } else {
+                    // 绘制粒子
+                    for (let i = 0; i < this.particles.length; i++) {
+                        this.particles[i].draw();
+                    }
+                }
+            }
+        }
+
+        class FireworkParticle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.radius = Math.random() * 2 + 1;
+                this.angle = Math.random() * Math.PI * 2;
+                this.speed = Math.random() * 5 + 2;
+                this.velocityX = Math.cos(this.angle) * this.speed;
+                this.velocityY = Math.sin(this.angle) * this.speed;
+                this.alpha = 1;
+                this.gravity = 0.05;
+                this.friction = 0.99;
+            }
+
+            update() {
+                this.velocityX *= this.friction;
+                this.velocityY *= this.friction;
+                this.velocityY += this.gravity;
+                this.x += this.velocityX;
+                this.y += this.velocityY;
+                this.alpha -= 0.005;
+            }
+
+            draw() {
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        // 特殊文本粒子效果
+        class TextParticle {
+            constructor(x, y, char) {
+                this.x = x;
+                this.y = y;
+                this.char = char;
+                this.size = Math.random() * 20 + 10;
+                this.angle = Math.random() * Math.PI * 2;
+                this.speed = Math.random() * 3 + 1;
+                this.velocityX = Math.cos(this.angle) * this.speed;
+                this.velocityY = Math.sin(this.angle) * this.speed;
+                this.alpha = 1;
+                this.gravity = 0.05;
+                this.color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+            }
+
+            update() {
+                this.velocityY += this.gravity;
+                this.x += this.velocityX;
+                this.y += this.velocityY;
+                this.alpha -= 0.005;
+            }
+
+            draw() {
+                ctx.globalAlpha = this.alpha;
+                ctx.font = `${this.size}px Arial`;
+                ctx.fillStyle = this.color;
+                ctx.fillText(this.char, this.x, this.y);
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        let textParticles = [];
+
+        // 创建粒子
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        // 动画循环
+        function animateBackground() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 更新和绘制星星
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+
+            // 更新和绘制烟花
+            for (let i = 0; i < fireworks.length; i++) {
+                fireworks[i].update();
+                fireworks[i].draw();
+            }
+
+            // 移除已完成的烟花
+            fireworks = fireworks.filter(firework =>
+                !firework.hasExploded || firework.particles.length > 0
+            );
+
+            // 更新和绘制文本粒子
+            for (let i = 0; i < textParticles.length; i++) {
+                textParticles[i].update();
+                textParticles[i].draw();
+            }
+
+            // 移除已完成的文本粒子
+            textParticles = textParticles.filter(particle => particle.alpha > 0);
+
+            requestAnimationFrame(animateBackground);
+        }
+
+        // 窗口大小调整
+        window.addEventListener('resize', function() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        });
+
+        // 创建气球
+        function createBalloons() {
+            const balloonsContainer = document.getElementById('balloons');
+            const colors = ['#ff6b98', '#ffd364', '#64b3ff', '#64ff8c', '#d064ff'];
+
+            for (let i = 0; i < 15; i++) {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                balloon.style.left = Math.random() * 100 + 'vw';
+                balloon.style.animationDuration = (10 + Math.random() * 20) + 's';
+                balloon.style.animationDelay = Math.random() * 5 + 's';
+                balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                balloonsContainer.appendChild(balloon);
+            }
+        }
+
+        // 创建爱心
+        function createHearts() {
+            setInterval(() => {
+                const heartsContainer = document.getElementById('hearts');
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+                heart.style.animationDuration = (5 + Math.random() * 10) + 's';
+                heart.style.opacity = Math.random();
+                heartsContainer.appendChild(heart);
+
+                // 自动移除爱心元素以节省内存
+                setTimeout(() => {
+                    heart.remove();
+                }, 10000);
+            }, 300);
+        }
+
+        // 鼠标特效
+        document.addEventListener('mousemove', function(e) {
+            createCursorEffect(e.clientX, e.clientY);
+        });
+
+        function createCursorEffect(x, y) {
+            // 随机创建鼠标效果
+            if (Math.random() > 0.3) return;
+
+            const effect = document.createElement('div');
+            effect.classList.add('cursor-effect');
+            effect.style.left = x + 'px';
+            effect.style.top = y + 'px';
+
+            // 随机颜色
+            const colors = ['#ff6b98', '#64b3ff', '#64ff8c', '#ffd364', '#d064ff'];
+            effect.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            effect.style.boxShadow = `0 0 10px 2px ${effect.style.backgroundColor}`;
+
+            document.body.appendChild(effect);
+
+            // 动画效果
+            let size = 5;
+            const grow = setInterval(() => {
+                size += 1;
+                effect.style.width = size + 'px';
+                effect.style.height = size + 'px';
+                effect.style.opacity = 1 - size / 30;
+
+                if (size > 30) {
+                    clearInterval(grow);
+                    effect.remove();
+                }
+            }, 30);
+        }
+
+        // 放烟花
+        document.getElementById('fireworksBtn').addEventListener('click', function() {
+            launchFireworks();
+            startBackgroundFireworks();
+        });
+
+        function launchFireworks() {
+            // 创建前景烟花
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    for (let j = 0; j < 30; j++) {
+                        setTimeout(() => {
+                            createFirework();
+                        }, j * 50);
+                    }
+                }, i * 1000);
+            }
+        }
+
+        function startBackgroundFireworks() {
+            // 启动背景烟花
+            isFireworksActive = true;
+
+            // 定期发射烟花
+            const fireworksInterval = setInterval(() => {
+                if (isFireworksActive) {
+                    fireworks.push(new Firework());
+                } else {
+                    clearInterval(fireworksInterval);
+                }
+            }, 500);
+
+            // 5秒后停止发射新烟花
+            setTimeout(() => {
+                isFireworksActive = false;
+            }, 5000);
+        }
+
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.classList.add('firework');
+
+            // 随机颜色
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ff9900', '#ff66ff'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            firework.style.backgroundColor = color;
+
+            // 随机位置（从底部随机位置发射）
+            let startX = Math.random() * window.innerWidth;
+            let startY = window.innerHeight;
+
+            firework.style.left = startX + 'px';
+            firework.style.top = startY + 'px';
+
+            document.body.appendChild(firework);
+
+            // 添加动画
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = 2 + Math.random() * 5;
+            let vx = Math.cos(angle) * velocity;
+            let vy = Math.sin(angle) * velocity;
+
+            let x = startX;
+            let y = startY;
+            let opacity = 1;
+            let size = 3 + Math.random() * 6;
+
+            firework.style.width = size + 'px';
+            firework.style.height = size + 'px';
+
+            const animate = () => {
+                x += vx;
+                y += vy;
+                vy += 0.05; // 重力效果
+                opacity -= 0.01;
+
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                firework.style.opacity = opacity;
+
+                if (opacity > 0) {
+                    requestAnimationFrame(animate);
+                } else {
+                    firework.remove();
+                }
+            };
+
+            requestAnimationFrame(animate);
+        }
+
+        // 吹蜡烛
+        document.getElementById('blowCandleBtn').addEventListener('click', function() {
+            // 禁用按钮，防止重复点击
+            this.disabled = true;
+            this.style.opacity = '0.5';
+            this.textContent = '已吹灭';
+
+            吹蜡烛();
+        });
+
+        function 吹蜡烛() {
+            const flame = document.querySelector('.flame');
+            if (flame) {
+                flame.style.animation = 'none';
+                flame.style.opacity = '0';
+
+                // 显示祝贺消息
+                const message = document.createElement('div');
+                message.style.position = 'fixed';
+                message.style.top = '50%';
+                message.style.left = '50%';
+                message.style.transform = 'translate(-50%, -50%)';
+                message.style.fontSize = '3rem';
+                message.style.color = '#fff';
+                message.style.textShadow = '0 0 10px rgba(0,0,0,0.5)';
+                message.style.zIndex = '1000';
+                message.style.animation = 'pulse 1s';
+                message.innerHTML = '生日快乐！';
+
+                document.body.appendChild(message);
+
+                // 3秒后移除祝贺消息并开始背景烟花
+                setTimeout(() => {
+                    message.remove();
+                    // 启动背景烟花
+                    startBackgroundFireworks();
+
+                    // 显示感谢消息
+                    setTimeout(() => {
+                        showSpecialMessage("感谢四年相识");
+                    }, 2000);
+
+                    // 等待后显示未来祝福
+                    setTimeout(() => {
+                        showSpecialMessage("未来还当好兄弟");
+                    }, 6000);
+
+                    // 显示小猫
+                    setTimeout(() => {
+                        showCat();
+                    }, 10000);
+                }, 3000);
+
+                // 同时放一些烟花庆祝
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        createFirework();
+                    }, i * 100);
+                }
+            }
+        }
+
+        // 显示特殊消息
+        function showSpecialMessage(text) {
+            const message = document.createElement('div');
+            message.classList.add('special-message');
+            message.innerHTML = text;
+            document.body.appendChild(message);
+
+            // 淡入效果
+            let opacity = 0;
+            const fadeIn = setInterval(() => {
+                opacity += 0.05;
+                message.style.opacity = opacity;
+                if (opacity >= 1) {
+                    clearInterval(fadeIn);
+
+                    // 创建文本粒子效果
+                    setTimeout(() => {
+                        createTextParticles(text, window.innerWidth / 2, window.innerHeight / 2);
+
+                        // 3秒后淡出
+                        setTimeout(() => {
+                            const fadeOut = setInterval(() => {
+                                opacity -= 0.05;
+                                message.style.opacity = opacity;
+                                if (opacity <= 0) {
+                                    clearInterval(fadeOut);
+                                    message.remove();
+                                }
+                            }, 50);
+                        }, 3000);
+                    }, 1000);
+                }
+            }, 50);
+        }
+
+        // 创建文本粒子
+        function createTextParticles(text, x, y) {
+            const chars = text.split('');
+            const radius = Math.min(100, text.length * 10);
+
+            for (let i = 0; i < chars.length; i++) {
+                const angle = (i / chars.length) * Math.PI * 2;
+                const posX = x + Math.cos(angle) * radius;
+                const posY = y + Math.sin(angle) * radius;
+
+                textParticles.push(new TextParticle(posX, posY, chars[i]));
+            }
+        }
+
+        // 显示小猫
+        function showCat() {
+            const catContainer = document.getElementById('catContainer');
+            const catMessage = document.getElementById('catMessage');
+
+            catContainer.classList.add('show');
+
+            // 1秒后显示消息
+            setTimeout(() => {
+                catMessage.classList.add('show');
+            }, 1000);
+
+            // 添加点击事件
+            catContainer.addEventListener('click', function() {
+                // 跳转到爱心页面
+                window.location.href = 'love.html';
+            });
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            initParticles();
+            animateBackground();
+            createBalloons();
+            createHearts();
+
+            // 自动播放一些烟花
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    createFirework();
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+
+</html>
